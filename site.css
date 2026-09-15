@@ -170,6 +170,27 @@ nav {
   color: var(--gold);
 }
 
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  padding: 0.4rem;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--gold);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* Animated corner ornaments */
 
 .btn {
@@ -362,8 +383,24 @@ footer {
   nav {
     padding: 1rem 1.5rem;
   }
+  .nav-toggle {
+    display: flex;
+  }
   .nav-links {
     display: none;
+    position: absolute;
+    top: 100%;
+    right: 1.5rem;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    background: rgba(13, 11, 8, 0.97);
+    border: 1px solid rgba(197, 160, 89, 0.25);
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .nav-links.open {
+    display: flex;
   }
   .about-grid {
     grid-template-columns: 1fr; gap: 3rem;
