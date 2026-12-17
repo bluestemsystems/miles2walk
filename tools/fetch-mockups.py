@@ -37,6 +37,7 @@ OUT = REPO / "Images" / "mockups"
 FORMATS = {
     "Poster": "poster",
     "Framed Poster": "framed-poster",
+    "Matte Colored Frame Poster": "matte-colored-frame-poster",
     "Canvas": "canvas",
     "Framed Canvas": "framed-canvas",
     "Metal": "metal",

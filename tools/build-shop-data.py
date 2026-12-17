@@ -55,6 +55,16 @@ FORMATS = [
                   {"size": "18x24", "price": 105}],
     },
     {
+        "key": "matte-colored-frame-poster",
+        "label": "Colored Frame Poster",
+        "blurb": "The same matte print in a colored frame. Pick ocean blue, "
+                 "red, forest green, lilac, orange, mint green, pink or "
+                 "yellow on the next page.",
+        "sizes": [{"size": "8x10", "price": 55},
+                  {"size": "12x16", "price": 80},
+                  {"size": "18x24", "price": 105}],
+    },
+    {
         "key": "canvas",
         "label": "Gallery Canvas",
         "blurb": "1.25″ thick poly-cotton canvas, hand-stretched over solid "
@@ -205,10 +215,10 @@ def main():
         missing = [f["key"] for f in FORMATS if f["key"] not in art["products"]]
         nomock = [f["key"] for f in FORMATS if f["key"] not in art["mockups"]]
         gaps += len(missing)
-        status = "all 5" if not missing else f"MISSING {', '.join(missing)}"
+        status = f"all {len(FORMATS)}" if not missing else f"MISSING {', '.join(missing)}"
         if nomock:
             status += f"  [no mockup: {', '.join(nomock)}]"
-        print(f"  {art['title']:<22} {len(art['products'])}/5  {status}")
+        print(f"  {art['title']:<22} {len(art['products'])}/{len(FORMATS)}  {status}")
     print(f"\n{gaps} missing listing(s) "
           f"— each is an unpriced product, invisible to the storefront.")
 
